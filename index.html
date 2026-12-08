@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17c.c 起草 免费_17c.c 在线起草工具_17c.c 免费文档起草服务</title>
+<meta name="description" content="17c.c 起草 免费，聚焦 17c.c 平台的免费起草能力，介绍 17c.c 起草流程、免费权益、适用场景与常见问题，帮助用户快速上手 17c.c 起草服务。">
+<meta name="keywords" content="17c.c 起草,免费,17c.c,在线起草,文档起草">
+<meta name="theme-color" content="#1f4e8c">
+<link rel="canonical" href="https://www.17c.c/">
+<style>
+:root{
+  --brand:#1f4e8c;
+  --brand-2:#2f7ec4;
+  --brand-3:#e8f1fb;
+  --accent:#e07b39;
+  --ink:#16233a;
+  --ink-2:#45536b;
+  --line:#d8e2ef;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(31,78,140,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+h1{font-size:clamp(1.6rem,4vw,2.5rem)}
+h2{font-size:clamp(1.3rem,2.8vw,1.85rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:1.2em}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 16px;z-index:99}
+.skip:focus{left:8px;top:8px}
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--brand);font-size:1.15rem;letter-spacing:.5px}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:inline-block}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{padding:8px 12px;border-radius:8px;color:var(--ink-2);font-size:.95rem}
+.nav-links a:hover,.nav-links a:focus{background:var(--brand-3);color:var(--brand);text-decoration:none}
+.nav-toggle{margin-left:auto;display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:1rem;cursor:pointer}
+@media(min-width:860px){.nav-toggle{display:none!important}}
+@media(max-width:859px){
+  .nav-toggle{display:inline-block}
+  .nav-links{display:none;position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px 16px;gap:2px;box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px}
+}
+/* hero */
+.hero{background:linear-gradient(160deg,#eaf2fb 0%,#f6f9fd 55%,#eef6f4 100%);padding:clamp(32px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,48px);align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.eyebrow{display:inline-block;background:var(--brand-3);color:var(--brand);font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:.5px}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--ink-2);max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:12px 22px;border-radius:10px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,78,140,.25)}
+.btn-primary:hover,.btn-primary:focus{background:#173e73;color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn-ghost:hover,.btn-ghost:focus{background:var(--brand-3);text-decoration:none;transform:translateY(-2px)}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,3vw,26px)}
+.hero-card h3{margin-top:0;color:var(--brand)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--brand-3);border-radius:10px;padding:10px 8px;text-align:center}
+.stat b{display:block;color:var(--brand);font-size:1.15rem}
+.stat span{font-size:.78rem;color:var(--ink-2)}
+/* sections */
+section{padding:clamp(36px,5.5vw,64px) 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:70ch;margin-bottom:clamp(20px,3vw,32px)}
+.sec-head p{color:var(--ink-2);margin-bottom:0}
+.grid{display:grid;gap:clamp(14px,2.4vw,24px)}
+.g3{grid-template-columns:1fr}
+.g2{grid-template-columns:1fr}
+@media(min-width:700px){.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,2.6vw,24px);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd3ee}
+.card h3{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.tagline{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{background:var(--brand-3);color:var(--brand);font-size:.78rem;padding:3px 10px;border-radius:999px;font-weight:600}
+figure{margin:0}
+figure .figimg{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#e9f1fa}
+figcaption{font-size:.82rem;color:var(--ink-2);margin-top:8px}
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;transition:all .18s ease}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.filter-note{font-size:.86rem;color:var(--ink-2)}
+/* steps */
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px 64px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.step h3{font-size:1.05rem;margin-bottom:.35em}
+.step p{margin:0;font-size:.95rem;color:var(--ink-2)}
+/* review */
+.rev-list{display:grid;gap:16px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid;gap:6px}
+.rev-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none}
+.rev-name{font-weight:700}
+.rev-meta{font-size:.8rem;color:var(--ink-2)}
+.rev p{margin:0;font-size:.95rem;color:var(--ink-2)}
+.rev-actions{display:flex;gap:10px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer;transition:all .18s ease}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.icon-btn.on{background:var(--brand-3);border-color:var(--brand-2);color:var(--brand);font-weight:700}
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:700;color:var(--ink);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.faq-q:hover{background:var(--brand-3)}
+.faq-q .arrow{transition:transform .2s ease;color:var(--brand);font-weight:700}
+.faq-q[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+.faq-a{padding:0 18px;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;color:var(--ink-2);font-size:.95rem}
+.faq-a.open{max-height:420px;padding:0 18px 16px}
+/* CTA */
+.cta{background:linear-gradient(135deg,#1f4e8c,#2f7ec4);color:#fff;border-radius:18px;padding:clamp(24px,4vw,44px);display:grid;gap:18px;align-items:center}
+@media(min-width:820px){.cta{grid-template-columns:1.4fr .6fr}}
+.cta h2{color:#fff}
+.cta p{color:#e2eefb;margin-bottom:0}
+.cta .btn-ghost{background:#fff;color:var(--brand);border:0;justify-self:start}
+/* footer */
+footer.site{background:#101d31;color:#c6d3e4;padding:clamp(32px,5vw,54px) 0 26px;margin-top:clamp(32px,5vw,56px)}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.6em}
+.foot-grid{display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.6fr 1fr 1fr}}
+footer.site a{color:#c6d3e4}
+footer.site a:hover,footer.site a:focus{color:#fff}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin-bottom:8px;font-size:.92rem}
+.copyright{border-top:1px solid #26364f;margin-top:26px;padding-top:16px;font-size:.84rem;color:#93a6bf;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+/* toast & modal */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#101d31;color:#fff;padding:11px 20px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s ease;z-index:120;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{position:fixed;inset:0;background:rgba(16,29,49,.55);display:none;place-items:center;z-index:110;padding:20px}
+.modal-mask.show{display:grid}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:clamp(20px,4vw,30px);box-shadow:0 20px 50px rgba(0,0,0,.25);max-height:86vh;overflow:auto}
+.modal h3{margin-top:0;color:var(--brand)}
+.modal textarea,.modal input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#fbfdff;color:var(--ink)}
+.modal textarea{min-height:96px;resize:vertical}
+.modal-close{position:relative;float:right;background:none;border:0;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink-2)}
+.top-btn{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);display:none;z-index:90}
+.top-btn.show{display:block}
+.top-btn:hover{background:#173e73}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="17c.c 起草 免费 首页"><span class="dot" aria-hidden="true"></span>17c.c 起草</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#intro">平台介绍</a>
+      <a href="#features">起草能力</a>
+      <a href="#free">免费权益</a>
+      <a href="#scenes">适用场景</a>
+      <a href="#reviews">用户反馈</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">17c.c 起草 · 免费开放</span>
+        <h1 id="hero-title">17c.c 起草 免费</h1>
+        <p class="lead">17c.c 起草 免费，是一条从想法到成稿的轻量通路。17c.c 把起草所需的结构、语气与格式模板整合在同一个工作台，免费用户也能完成从提纲到定稿的完整流程。页面围绕 17c.c 起草 免费的真实使用方式展开，帮助你判断它是否适合你的写作节奏。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#free">了解免费权益</a>
+          <a class="btn btn-ghost" href="#scenes">查看适用场景</a>
+        </div>
+        <div class="stat-row" aria-label="平台数据概览">
+          <div class="stat"><b>80+</b><span>起草模板</span></div>
+          <div class="stat"><b>12 类</b><span>文体结构</span></div>
+          <div class="stat"><b>0 元</b><span>基础起草</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <div class="figimg">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=70" alt="17c.c 起草 免费工作台前的笔记本与钢笔，用于说明免费起草的写作环境" width="900" height="600" loading="lazy">
+        </div>
+        <figcaption>17c.c 起草工作台：先搭结构，再补内容，免费版即可完成一次完整起稿。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="intro" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>17c.c 起草 免费是什么</h2>
+        <p>17c.c 是一个以文档起草为核心的在线写作平台，把「结构先行」作为主要方法论。免费形态让更多人可以在不付费的前提下，体验 17c.c 起草 的完整骨架。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>起草不是一次性写完</h3>
+          <p>17c.c 起草 免费模块把起稿拆成四个动作：定体裁、搭骨架、填要点、做打磨。免费用户获得同一套骨架工具，差别主要在于高级导出与协作容量。对日常公文、活动通知、项目说明这类文档，免费版往往已经够用。</p>
+          <p>很多写作卡顿并非想不出内容，而是没有稳定的结构参照。17c.c 的做法是先给出可调整的层级，再让作者顺着层级往下写，这能显著减少反复删改的无效劳动。</p>
+        </article>
+        <article class="card">
+          <h3>免费意味着什么</h3>
+          <p>在 17c.c 起草 免费体系中，免费主要覆盖三类能力：基础模板套用、段落层级编辑、本地草稿保存。付费能力更集中于多人协作、批量导出与品牌样式库。理解这条分界线，就不会对免费版产生不合理的预期。</p>
+          <p>对个人写作者来说，免费版更像一张结构化的稿纸；对小型团队来说，它可以是共同讨论前的初稿容器。17c.c 起草 免费把门槛压到足够低，是为了让结构习惯先建立起来。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>17c.c 起草的核心能力</h2>
+        <p>围绕 17c.c 起草 免费这一主题，平台把能力收敛为可感知的几件事，不追求功能堆叠，而是让每一次起稿都有明确落点。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="能力筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="struct" aria-pressed="false">结构</button>
+        <button class="chip" data-filter="voice" aria-pressed="false">语气</button>
+        <button class="chip" data-filter="output" aria-pressed="false">输出</button>
+        <span class="filter-note" id="filterNote" aria-live="polite">共 6 项能力</span>
+      </div>
+      <div class="grid g3" id="featureGrid">
+        <article class="card" data-cat="struct">
+          <span class="tag">结构</span>
+          <h3>体裁骨架库</h3>
+          <p>通知、说明、简报、纪要、方案、致辞等常见体裁都提供了可修改的层级骨架。17c.c 起草 免费版开放基础骨架，用户可以按实际字数增删小节。</p>
+        </article>
+        <article class="card" data-cat="struct">
+          <span class="tag">结构</span>
+          <h3>段落层级提示</h3>
+          <p>每个小节带有写作提示，说明这一段应该回答什么问题。提示短小，不替作者写内容，只负责把思路摆正，适合刚接触结构化写作的人。</p>
+        </article>
+        <article class="card" data-cat="voice">
+          <span class="tag">语气</span>
+          <h3>语体切换</h3>
+          <p>正式、简洁、亲和三种语体可以随时切换，同一份 17c.c 起草 免费草稿能在内部便签与对外通稿之间转换语气，不必从零重写。</p>
+        </article>
+        <article class="card" data-cat="voice">
+          <span class="tag">语气</span>
+          <h3>重复与冗余提醒</h3>
+          <p>同一段落中反复出现的连接词、口号式表达会被标记出来，提醒作者压缩。免费版提供基础提示，帮助把话说明白而不是说热闹。</p>
+        </article>
+        <article class="card" data-cat="output">
+          <span class="tag">输出</span>
+          <h3>常见格式导出</h3>
+          <p>支持纯文本与常见文档格式的导出，免费用户可导出带层级的正文。17c.c 起草 免费输出保留小节标题，方便粘贴进已有文档体系。</p>
+        </article>
+        <article class="card" data-cat="output">
+          <span class="tag">输出</span>
+          <h3>草稿版本留存</h3>
+          <p>每次保存都会留下一个轻量版本点，便于回看上一版的结构变化。对于需要反复打磨的 17c.c 起草任务，这比记住修改过程更可靠。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="free" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>17c.c 起草 免费权益说明</h2>
+        <p>把免费与付费的边界讲清楚，是使用 17c.c 起草 的第一步。下面按使用频率排列，方便你判断是否需要升级。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <span class="tagline"><span class="tag">免费包含</span></span>
+          <h3>个人起稿所需的基础能力</h3>
+          <ul>
+            <li>基础体裁骨架与结构提示</li>
+            <li>段落层级编辑与语体切换</li>
+            <li>本地草稿保存与轻量版本回看</li>
+            <li>纯文本与常见文档格式正文导出</li>
+            <li>页面内置的写作检查与冗余提醒</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tagline"><span class="tag">升级后扩展</span></span>
+          <h3>团队与品牌场景的增量能力</h3>
+          <ul>
+            <li>多人同时编辑与评论批注</li>
+            <li>品牌样式库与统一版式模板</li>
+            <li>批量导出与归档记录管理</li>
+            <li>更长篇幅的版本历史与对比</li>
+            <li>面向机构的权限与留痕设置</li>
+          </ul>
+        </article>
+      </div>
+      <figure style="margin-top:26px">
+        <div class="figimg">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=70" alt="17c.c 起草 免费权益页面的桌面写作场景，体现免费版的结构化起稿流程" width="1200" height="700" loading="lazy">
+        </div>
+        <figcaption>17c.c 起草 免费权益以个人起稿为主线，团队能力作为可选项扩展。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>17c.c 起草 免费的适用场景</h2>
+        <p>不同写作任务的难点不一样，17c.c 起草 免费并不声称解决所有问题，但在以下几类场景里，它的结构方法往往能直接缩短起稿时间。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>工作通知与内部告示</h3>
+          <p>要点明确、对象清楚，最怕遗漏要素。用 17c.c 起草 免费的骨架先列时间、对象、事项、要求四项，再补语气，成稿更稳。</p>
+        </div>
+        <div class="step">
+          <h3>项目说明与需求简述</h3>
+          <p>需求文档常写成散点。17c.c 起草 免费提供背景、目标、范围、交付四段式骨架，帮助把边界说清楚，减少来回追问。</p>
+        </div>
+        <div class="step">
+          <h3>活动方案与执行清单</h3>
+          <p>方案既要讲理由也要讲做法。免费版骨架把「为什么做」与「怎么做」分开，避免整篇都在讲意义却缺少执行细节。</p>
+        </div>
+        <div class="step">
+          <h3>个人陈述与自我介绍</h3>
+          <p>这类文本的结构决定可读性。17c.c 起草 免费可用三段骨架：我是谁、我做过什么、我为什么在这里，语气选择简洁即可。</p>
+        </div>
+        <div class="step">
+          <h3>会议纪要与结论整理</h3>
+          <p>纪要的核心是结论与待办。用骨架先固定「议题—结论—责任人—时间」，再补讨论过程，17c.c 起草 免费即可完成一版可用纪要。</p>
+        </div>
+        <div class="step">
+          <h3>对外说明与致谢文稿</h3>
+          <p>对外文本更在意语气一致性。免费版提供语体切换与冗余提醒，能帮助删掉过度表达，让 17c.c 起草 的成稿更克制、更可信。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>用户如何使用 17c.c 起草 免费</h2>
+        <p>以下反馈来自不同写作频率的用户，均围绕 17c.c 起草 免费的实际使用感受整理，点赞与收藏状态可在页面内切换。</p>
+      </div>
+      <div class="rev-list">
+        <article class="rev">
+          <div class="rev-top">
+            <span class="avatar" aria-hidden="true">林</span>
+            <span class="rev-name">林管理</span>
+            <span class="rev-meta">行政主管 · 每周 6 份通知</span>
+          </div>
+          <p>以前写通知总要翻旧稿对照要素，现在用 17c.c 起草 免费的骨架先列四项，十分钟就能出第一版，漏项明显少了。</p>
+          <div class="rev-actions">
+            <button class="icon-btn like-btn" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span> 点赞 <b class="like-num">28</b></button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" data-copy="https://www.17c.c/">复制链接</button>
+          </div>
+        </article>
+        <article class="rev">
+          <div class="rev-top">
+            <span class="avatar" aria-hidden="true">周</span>
+            <span class="rev-name">周同学</span>
+            <span class="rev-meta">研究生 · 常写项目简报</span>
+          </div>
+          <p>17c.c 起草 免费最实用的是层级提示，它会提醒这一段该回答什么，写着写着就不容易跑题，改稿次数也降下来了。</p>
+          <div class="rev-actions">
+            <button class="icon-btn like-btn" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span> 点赞 <b class="like-num">41</b></button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" data-copy="https://www.17c.c/">复制链接</button>
+          </div>
+        </article>
+        <article class="rev">
+          <div class="rev-top">
+            <span class="avatar" aria-hidden="true">陈</span>
+            <span class="rev-name">陈编辑</span>
+            <span class="rev-meta">内容编辑 · 每日对外文稿</span>
+          </div>
+          <p>语体切换帮了大忙。同一份 17c.c 起草 免费草稿，先写成正式版，再切成亲和版发社群，不用重新组织内容。</p>
+          <div class="rev-actions">
+            <button class="icon-btn like-btn" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span> 点赞 <b class="like-num">35</b></button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" data-copy="https://www.17c.c/">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>17c.c 起草 免费常见问题</h2>
+        <p>关于 17c.c 起草 免费的高频疑问集中在这里，点击问题可展开答案。</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">17c.c 起草 免费版能完成完整文稿吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>可以。免费版覆盖骨架、层级编辑、语体切换与正文导出，个人独立完成一份常规文稿没有障碍。差别主要在多人协作、品牌模板与批量导出等扩展能力。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">免费起草的内容会保存在哪里？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>免费草稿默认保存在你的本地工作区，并提供轻量版本点用于回看。如需跨设备继续，可自行导出正文后转入你常用的文档环境。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">17c.c 起草 是否适合篇幅较长的文档？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>适合按章节拆分写作。免费版以小节为单位组织内容，长文可以先稳定目录，再逐节填充；篇幅特别长时建议分章节保存，逐一推进。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">免费版有字数限制吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>基础起草按单篇常规篇幅设计，适合大多数通知、说明与方案。若需要连续处理大批量文稿，升级后的容量与归档能力会更合适。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">如何开始第一次 17c.c 起草？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>先选体裁，再确定语气，然后按骨架逐段填写。写完后通读一遍，用冗余提醒清理重复表达，最后一键导出正文即可。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>从一段骨架开始你的 17c.c 起草 免费体验</h2>
+          <p>不需要先安装软件，也不必整理旧稿。选一个体裁，按提示填三到四段，你会更快看到一份能继续打磨的初稿。</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="submitBtn">投稿入口</button>
+          <button class="btn btn-ghost" id="shareBtn">分享本页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>17c.c 起草</h3>
+        <p style="font-size:.92rem;color:#a9bbd2">17c.c 起草 免费，面向个人写作者的结构化起稿平台。以骨架先行、语气可控、输出可复用为原则，让每一次起草都有清晰路径。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#intro">平台介绍</a></li>
+          <li><a href="#features">起草能力</a></li>
+          <li><a href="#free">免费权益</a></li>
+          <li><a href="#scenes">适用场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>更多</h3>
+        <ul>
+          <li><a href="#reviews">用户反馈</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 17c.c 起草 免费 · 结构化在线起稿</span>
+      <span>内容以写作方法说明为主，部分场景示例为整理性描述。</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">投稿入口</h3>
+    <p style="font-size:.92rem;color:#45536b">分享你使用 17c.c 起草 免费完成的一份起稿经验，我们会整理成可复用的写作提示。</p>
+    <label for="subject" style="font-size:.88rem;font-weight:700">主题</label>
+    <input id="subject" type="text" placeholder="例如：通知类文稿的骨架用法">
+    <label for="content" style="font-size:.88rem;font-weight:700">内容摘要</label>
+    <textarea id="content" placeholder="简单描述你的起草过程与收获"></textarea>
+    <button class="btn btn-primary" id="modalSubmit">提交</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "17c.c 起草 免费",
+      "url": "https://www.17c.c/",
+      "description": "17c.c 起草 免费，提供结构化在线起草能力，覆盖体裁骨架、语气切换与正文导出。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "17c.c",
+      "url": "https://www.17c.c/",
+      "description": "17c.c 是以结构化起草为核心的在线写作平台，提供免费起草能力。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "17c.c 起草 免费版能完成完整文稿吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "可以。免费版覆盖骨架、层级编辑、语体切换与正文导出，个人独立完成常规文稿没有障碍。"}
+        },
+        {
+          "@type": "Question",
+          "name": "免费起草的内容会保存在哪里？",
+          "acceptedAnswer": {"@type": "Answer", "text": "免费草稿默认保存在本地工作区，并提供轻量版本点用于回看。"}
+        },
+        {
+          "@type": "Question",
+          "name": "如何开始第一次 17c.c 起草？",
+          "acceptedAnswer": {"@type": "Answer", "text": "先选体裁，再确定语气，然后按骨架逐段填写，最后通读清理冗余并导出。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('.like-num');
+      var on=btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      var cur=parseInt(num.textContent,10);
+      num.textContent=on?cur+1:cur-1;
+      btn.querySelector('.heart').textContent=on?'♥':'♡';
+      showToast(on?'已点赞':'已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已收藏此条反馈':'已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.getAttribute('data-copy')||location.href;
+      function done(){showToast('链接已复制');}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=text;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done();}catch(e){showToast('复制失败，请手动复制');}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var a=q.nextElementSibling;
+      var open=q.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.faq-q').forEach(function(o){
+        o.setAttribute('aria-expanded','false');
+        if(o.nextElementSibling)o.nextElementSibling.classList.remove('open');
+      });
+      if(!open){
+        q.setAttribute('aria-expanded','true');
+        a.classList.add('open');
+      }
+    });
+  });
+
+  var buttons=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#featureGrid .card');
+  var note=document.getElementById('filterNote');
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      buttons.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-filter');
+      var count=0;
+      cards.forEach(function(c){
+        var show=(f==='all'||c.getAttribute('data-cat')===f);
+        c.style.display=show?'':'none';
+        if(show)count++;
+      });
+      note.textContent='共 '+count+' 项能力';
+    });
+  });
+
+  var mask=document.getElementById('modalMask');
+  var modalTitle=document.getElementById('modalTitle');
+  function openModal(title){
+    modalTitle.textContent=title||'投稿入口';
+    mask.classList.add('show');
+    document.getElementById('modalClose').focus();
+  }
+  function closeModal(){mask.classList.remove('show');}
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  mask.addEventListener('click',function(e){if(e.target===mask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mask.classList.contains('show'))closeModal();});
+
+  document.getElementById('submitBtn').addEventListener('click',function(){openModal('投稿入口');});
+  document.getElementById('modalSubmit').addEventListener('click',function(){
+    var sub=document.getElementById('subject').value.trim();
+    var con=document.getElementById('content').value.trim();
+    if(!sub||!con){showToast('请填写主题与内容摘要');return;}
+    closeModal();
+    document.getElementById('subject').value='';
+    document.getElementById('content').value='';
+    showToast('投稿已收到，感谢分享');
+  });
+
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    showToast('可复制浏览器地址分享本页');
+  });
+
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){topBtn.classList.add('show');}else{topBtn.classList.remove('show');}
+  },{passive:true});
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
